@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const files = ['src/field.js', 'src/anim.js', 'src/store.js', 'data/plays.js',
-  'data/basic/SS.js', 'data/basic/2B.js', 'data/basic/CF.js', 'data/basic/C.js', 'data/advanced.js'];
+  'data/basic/SS.js', 'data/basic/2B.js', 'data/basic/CF.js', 'data/basic/C.js',
+  'data/basic/P.js', 'data/basic/1B.js', 'data/basic/3B.js', 'data/basic/LF.js', 'data/basic/RF.js', 'data/advanced.js'];
 const ctx = { window: {}, console };
 vm.createContext(ctx);
 for (const f of files) vm.runInContext(readFileSync(new URL('../' + f, import.meta.url), 'utf8'), ctx, { filename: f });
@@ -39,7 +40,24 @@ test('每題欄位齊全, 4 個選項, 剛好一個正解, 每個選項都有 wh
   }
 });
 
-test('基礎題: 1 個守位, 1 ~ 2 星, 每個開放守位剛好 10 題', () => {
+test('每題只問一個守位, 題目用 "你" 的視角', () => {
+  for (const q of Q) {
+    assert.equal(q.positions.length, 1, q.id + ' 只能有 1 個守位');
+    assert.ok(POS.includes(q.positions[0]), q.id + ' 守位代碼');
+    assert.ok(q.question.includes('你'), q.id + ' 題目要問 "你": ' + q.question);
+  }
+});
+
+test('影片連結格式 (題目或情境都可以設 video)', () => {
+  const vids = Q.map((q) => [q.id, q.video]).concat(Object.entries(PLAYS).map(([id, p]) => [id, p.video]));
+  for (const [id, raw] of vids) for (const v of [].concat(raw || [])) {
+    assert.ok(/^https:\/\//.test(v.url), id + ' video.url 要是 https 連結');
+    if (v.start != null) assert.ok(Number.isInteger(v.start) && v.start >= 0, id + ' video.start 要是秒數');
+    assert.ok(v.title, id + ' video.title');
+  }
+});
+
+test('基礎題: 9 個守位都開放, 1 ~ 2 星, 每個守位剛好 10 題', () => {
   const basic = Q.filter((q) => q.level === 'basic');
   const count = {};
   for (const q of basic) {
@@ -47,19 +65,17 @@ test('基礎題: 1 個守位, 1 ~ 2 星, 每個開放守位剛好 10 題', () =>
     assert.ok(q.stars <= 2, q.id + ' 基礎題最多 2 星');
     count[q.positions[0]] = (count[q.positions[0]] || 0) + 1;
   }
-  for (const p of Object.keys(count)) assert.equal(count[p], 10, p + ' 基礎題數');
+  for (const p of POS) assert.equal(count[p], 10, p + ' 基礎題數');
 });
 
-test('進階題: 50 題, 3 個不重複守位標籤, 2 ~ 3 星, 每個守位至少 10 題', () => {
+test('進階題: 2 ~ 3 星, 每個守位 15 題', () => {
   const adv = Q.filter((q) => q.level === 'advanced');
-  assert.equal(adv.length, 50);
   const count = Object.fromEntries(POS.map((p) => [p, 0]));
   for (const q of adv) {
-    assert.equal(new Set(q.positions).size, 3, q.id + ' 標籤數');
-    q.positions.forEach((p) => { assert.ok(POS.includes(p), q.id + ' 守位代碼'); count[p]++; });
+    count[q.positions[0]]++;
     assert.ok(q.stars >= 2, q.id + ' 進階題至少 2 星');
   }
-  for (const p of POS) assert.ok(count[p] >= 10, p + ' 只有 ' + count[p] + ' 題');
+  for (const p of POS) assert.equal(count[p], 15, p + ' 進階題數');
 });
 
 test('每個情境: 9 個守位都有任務, 動畫座標合法', () => {
@@ -94,14 +110,17 @@ test('視野圖每個守位都畫得出來', () => {
   }
 });
 
-test('抽題: 基礎題 10 題, 進階題先抽有標籤且沒做過的', () => {
+test('抽題: 只出你選的守位的題目, 沒做過的先出', () => {
   const S = YQ.Store;
-  assert.equal(S.pickBasic(Q, 'SS').length, 10);
-  const adv = S.pickAdvanced(Q, 'P', {});
-  assert.equal(adv.length, 10);
-  assert.ok(adv.every((x) => x.q.positions.includes('P')));
-  // 做過的放後面
-  const tagged = Q.filter((q) => q.level === 'advanced' && q.positions.includes('LF'));
+  for (const p of POS) {
+    const b = S.pickBasic(Q, p);
+    assert.equal(b.length, 10, p);
+    assert.ok(b.every((x) => x.q.positions[0] === p), p + ' 基礎題守位');
+    const a = S.pickAdvanced(Q, p, {});
+    assert.equal(a.length, 10, p);
+    assert.ok(a.every((x) => x.q.positions[0] === p), p + ' 進階題不能問別的守位');
+  }
+  const tagged = Q.filter((q) => q.level === 'advanced' && q.positions[0] === 'LF');
   const recs = {};
   tagged.slice(0, tagged.length - 3).forEach((q, i) => { recs[q.id + '|LF'] = { n: 1, ok: 1, last: i + 1 }; });
   const pick = S.pickAdvanced(Q, 'LF', recs).map((x) => x.q.id);
@@ -117,6 +136,7 @@ test('錯題本: 答錯加入, 連續答對 2 次移出, 找不到的題目忽�
   assert.equal(S.wrongCount(Q), 1);
   S.record('ss-01', 'SS', true, 0, 3);
   assert.equal(S.wrongCount(Q), 0);
-  S._setMem({ records: {}, wrong: { 'gone-999|SS': { streak: 0, added: 1, last: 1 } } });
-  assert.equal(S.pickReview(Q, S.load().wrong).length, 0);
+  S._setMem({ records: {}, wrong: { 'gone-999|SS': { streak: 0, added: 1, last: 1 }, 'adv-002|SS': { streak: 0, added: 1, last: 1 } } });
+  assert.equal(S.pickReview(Q, S.load().wrong).length, 0, '舊版用別的守位答的進階題要忽略');
+  assert.equal(S.wrongCount(Q), 0);
 });

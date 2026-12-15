@@ -40,7 +40,7 @@
     {
       id: 'c-04', level: 'basic', stars: 1, positions: ['C'], play: 'steal-r1-rhb',
       situation: { score: [0, 1], inning: 2, half: 'top', outs: 0, batter: 6, bats: 'R', count: [1, 0] },
-      key: ['runners'], question: '接到球後, 要把球傳到哪裡?',
+      key: ['runners'], question: '你接到球後, 要把球傳到哪裡?',
       options: [
         O('傳到二壘壘包上方, 低而快', '補壘的二壘手在壘包上接球, 球低而且到壘包正上方, 他接到就能直接觸殺, 最快.', true),
         O('傳給投手, 讓投手轉傳', '多一次傳球就多一次時間, 跑者一定安全.'),

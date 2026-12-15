@@ -52,25 +52,23 @@
   function pickBasic(all, pos, rnd) {
     return shuffle(all.filter((q) => q.level === 'basic' && q.positions[0] === pos), rnd).slice(0, ROUND).map((q) => ({ q, pos }));
   }
+  /* 進階題只出 "問你這個守位" 的題目 (positions 有這個守位), 不拿別的守位的題目來補.
+   * 沒做過的先出, 做過的依最後作答時間由舊到新. */
   function pickAdvanced(all, pos, records, rnd) {
-    const adv = all.filter((q) => q.level === 'advanced');
-    const tagged = adv.filter((q) => q.positions.indexOf(pos) >= 0);
+    const tagged = all.filter((q) => q.level === 'advanced' && q.positions.indexOf(pos) >= 0);
     const seen = (q) => !!records[rk(q.id, pos)];
     const unseen = shuffle(tagged.filter((q) => !seen(q)), rnd);
     const seenT = shuffle(tagged.filter(seen), rnd).sort((a, b) => records[rk(a.id, pos)].last - records[rk(b.id, pos)].last);
-    let list = unseen.concat(seenT).slice(0, ROUND);
-    if (list.length < ROUND) {
-      const rest = shuffle(adv.filter((q) => list.indexOf(q) < 0), rnd);
-      list = list.concat(rest.slice(0, ROUND - list.length));
-    }
-    return shuffle(list, rnd).map((q) => ({ q, pos }));
+    return shuffle(unseen.concat(seenT).slice(0, ROUND), rnd).map((q) => ({ q, pos }));
   }
+  // 錯題紀錄的守位必須是這題問的守位 (舊版進階題可以用任何守位作答, 那些紀錄直接忽略)
+  const validRec = (q, pos) => !!q && q.positions.indexOf(pos) >= 0;
   function pickReview(all, wrong) {
     const byId = {};
     all.forEach((q) => { byId[q.id] = q; });
     return Object.keys(wrong)
       .map((k) => ({ k, w: wrong[k], id: k.split('|')[0], pos: k.split('|')[1] }))
-      .filter((x) => byId[x.id]) // 題目已刪除就忽略
+      .filter((x) => validRec(byId[x.id], x.pos)) // 題目已刪除, 或守位不符就忽略
       .sort((a, b) => a.w.last - b.w.last)
       .slice(0, ROUND)
       .map((x) => ({ q: byId[x.id], pos: x.pos }));
@@ -79,9 +77,9 @@
     return pickReviewAll(all).length;
   }
   function pickReviewAll(all) {
-    const ids = {};
-    all.forEach((q) => { ids[q.id] = 1; });
-    return Object.keys(load().wrong).filter((k) => ids[k.split('|')[0]]);
+    const byId = {};
+    all.forEach((q) => { byId[q.id] = q; });
+    return Object.keys(load().wrong).filter((k) => validRec(byId[k.split('|')[0]], k.split('|')[1]));
   }
 
   /* 首頁統計: { pos: { basic: [ok, n], advanced: [ok, n] } } */

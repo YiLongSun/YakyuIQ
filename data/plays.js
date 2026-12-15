@@ -3,7 +3,8 @@
  * runners: 壘上跑者 (1, 2, 3). roles: 9 個守位各自的任務. anim: 動畫階段.
  * 座標: 本壘 50,90 / 一壘 64,76 / 二壘 50,62 / 三壘 36,76 / 投手丘 50,77.
  * 動畫代號: P C 1B 2B 3B SS LF CF RF 守備員, B 打者跑者, R1 R2 R3 壘上跑者, ball 球.
- * start: 起始站位調整 (例如內野前進守備). out: 該階段結束時出局的人. */
+ * start: 起始站位調整 (例如內野前進守備). out: 該階段結束時出局的人.
+ * video: (選填) 示範影片, 一支 { url, title, start } 或多支 [{...}, {...}], 同一個情境的所有題目共用; 題目自己也可以設 video 蓋過. start = 從第幾秒開始 (YouTube). */
 (function () {
   const YQ = (window.YQ = window.YQ || {});
   YQ.PLAYS = {
@@ -22,6 +23,12 @@
         P: '移到投手丘與二壘之間, 看哪裡需要補位.',
         C: '沿一壘線跑到一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/cole-sulser-in-play-out-s-to-lewis-brinson", title: "左外野 → 中繼, 二壘觸殺多跑的打者" },
+        { url: "https://www.mlb.com/video/mlb-central-on-relay-throws", title: "教學: 中繼怎麼站, 怎麼傳" },
+        { url: "https://www.mlb.com/video/the-rundown-on-relay-fundamentals", title: "教學: 中繼與截球的觀念" },
+        { url: "https://www.mlb.com/video/mlb-tonight-outfield-demo", title: "教學: 外野接球後傳給中繼" },
+      ],
       anim: [
         ['擊球: 球飛向左外野', 'ball 30,50; LF 30,51; CF 36,44; SS 38,56; 2B 51,61; 3B 36,74; 1B 64,73; B 60,80; C 58,86; P 50,71; RF 64,50'],
         ['接球, 內野補位', 'SS 38,57; 2B 50.5,62.5; 3B 36.5,75.5; 1B 64.5,75; B 64,76>67,72; C 68,81; P 50,68; RF 60,52'],
@@ -42,6 +49,12 @@
         P: '移到投手丘後方, 看哪裡需要補位.',
         C: '沿一壘線跑到一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/mlb-central-on-relay-throws", title: "教學: 中繼怎麼站, 怎麼傳" },
+        { url: "https://www.mlb.com/video/the-rundown-on-relay-fundamentals", title: "教學: 中繼與截球的觀念" },
+        { url: "https://www.mlb.com/video/mlb-tonight-outfield-demo", title: "教學: 外野接球後傳給中繼" },
+        { url: "https://www.mlb.com/video/outfield-defense", title: "教學: 外野守備觀念" },
+      ],
       anim: [
         ['擊球: 球飛向中外野', 'ball 46,44; CF 46,45; LF 38,44; RF 56,46; SS 47,54; 2B 51,62; 3B 36,74; 1B 64,73; B 60,80; C 58,86; P 50,71'],
         ['接球, 內野補位', 'SS 48,54; 2B 50.5,62.5; 3B 36.5,75.5; 1B 64.5,75; B 64,76>67,72; C 68,81; P 50,68'],
@@ -62,6 +75,12 @@
         P: '移到投手丘與二壘之間, 看哪裡需要補位.',
         C: '沿一壘線跑到一壘後方補位. 右外野回傳一壘時, 你是最後一道防線.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/mlb-central-on-relay-throws", title: "教學: 中繼怎麼站, 怎麼傳" },
+        { url: "https://www.mlb.com/video/the-rundown-on-relay-fundamentals", title: "教學: 中繼與截球的觀念" },
+        { url: "https://www.mlb.com/video/mlb-tonight-outfield-demo", title: "教學: 外野接球後傳給中繼" },
+        { url: "https://www.mlb.com/video/outfield-defense", title: "教學: 外野守備觀念" },
+      ],
       anim: [
         ['擊球: 球飛向右外野', 'ball 72,50; RF 72,51; CF 64,44; LF 40,48; 2B 63,56; SS 46,60; 3B 36,74; 1B 64,73; B 60,80; C 58,86; P 50,71'],
         ['接球, 內野補位', '2B 62,56; SS 49.5,62.5; 3B 36.5,75.5; 1B 64.5,75; B 64,76>67,72; C 69,81; P 51,68; LF 44,52'],
@@ -84,6 +103,12 @@
         CF: '往左外野方向補位, 防漏接.',
         RF: '往二壘後方移動補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/mlb-central-on-relay-throws", title: "教學: 中繼怎麼站, 怎麼傳" },
+        { url: "https://www.mlb.com/video/the-rundown-on-relay-fundamentals", title: "教學: 中繼與截球的觀念" },
+        { url: "https://www.mlb.com/video/mlb-tonight-outfield-demo", title: "教學: 外野接球後傳給中繼" },
+        { url: "https://www.mlb.com/video/outfield-defense", title: "教學: 外野守備觀念" },
+      ],
       anim: [
         ['擊球: 球飛向左外野', 'ball 28,50; LF 28,51; CF 34,44; SS 36,60; 3B 36,74; 2B 51,61; 1B 64,74; B 60,80; R1 57,69; P 44,80; RF 62,52'],
         ['中繼就位, 跑者繞過二壘', 'SS 33,63; 3B 36.5,75.5; 2B 50.5,62.5; 1B 64.5,75; B 64,76; R1 50,62>45,66; P 32,84'],
@@ -104,6 +129,12 @@
         LF: '往中外野方向補位, 防漏接.',
         RF: '往中外野方向補位, 防漏接.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/mlb-central-on-relay-throws", title: "教學: 中繼怎麼站, 怎麼傳" },
+        { url: "https://www.mlb.com/video/the-rundown-on-relay-fundamentals", title: "教學: 中繼與截球的觀念" },
+        { url: "https://www.mlb.com/video/mlb-tonight-outfield-demo", title: "教學: 外野接球後傳給中繼" },
+        { url: "https://www.mlb.com/video/outfield-defense", title: "教學: 外野守備觀念" },
+      ],
       anim: [
         ['擊球: 球飛向中外野', 'ball 48,44; CF 48,45; LF 40,44; RF 58,46; SS 44,56; 3B 36,74; 2B 51,61; 1B 64,74; B 60,80; R1 57,69; P 44,80'],
         ['中繼就位, 跑者繞過二壘', 'SS 43,58; 3B 36.5,75.5; 2B 50.5,62.5; 1B 64.5,75; B 64,76>66,73; R1 50,62>44,68; P 31,83'],
@@ -124,6 +155,12 @@
         LF: '往三壘後方移動, 和投手一起補位三壘.',
         CF: '往右外野方向補位, 防漏接.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/mlb-central-on-relay-throws", title: "教學: 中繼怎麼站, 怎麼傳" },
+        { url: "https://www.mlb.com/video/the-rundown-on-relay-fundamentals", title: "教學: 中繼與截球的觀念" },
+        { url: "https://www.mlb.com/video/mlb-tonight-outfield-demo", title: "教學: 外野接球後傳給中繼" },
+        { url: "https://www.mlb.com/video/outfield-defense", title: "教學: 外野守備觀念" },
+      ],
       anim: [
         ['擊球: 球飛向右外野', 'ball 76,46; RF 76,47; CF 66,42; SS 50,58; 3B 36,74; 2B 54,61; 1B 64,74; B 60,80; R1 57,69; P 42,80; LF 30,52'],
         ['中繼就位, 跑者衝三壘', 'SS 58,60; 3B 36.5,75.5; 2B 50.5,62.5; 1B 64.5,75; B 64,76>66,73; R1 50,62>43,69; P 30,83; LF 28,62'],
@@ -146,6 +183,10 @@
         CF: '往左外野方向補位.',
         RF: '往二壘後方移動補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/dodgers-relay-cuts-down-the-run-at-the-plate", title: "道奇中繼傳本壘觸殺" },
+        { url: "https://www.mlb.com/video/austin-hays-nabs-travis-shaw", title: "外野安打, 直傳本壘觸殺" },
+      ],
       anim: [
         ['擊球: 球飛向左外野', 'ball 30,52; LF 30,53; CF 36,46; 3B 39,72; SS 38,66; 2B 51,61; 1B 64,74; B 60,80; R2 43,67; P 46,85; RF 62,52'],
         ['中繼與補位就位', '3B 42,74; SS 36.5,75.5; 2B 50.5,62.5; 1B 64.5,75; B 64,76>66,73; R2 36,76>40,82; P 46,97; C 50,91'],
@@ -166,6 +207,10 @@
         LF: '往中外野方向補位.',
         RF: '往中外野方向補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/dodgers-relay-cuts-down-the-run-at-the-plate", title: "道奇中繼傳本壘觸殺" },
+        { url: "https://www.mlb.com/video/austin-hays-nabs-travis-shaw", title: "外野安打, 直傳本壘觸殺" },
+      ],
       anim: [
         ['擊球: 球飛向中外野', 'ball 52,44; CF 52,45; LF 42,44; RF 60,44; 1B 57,74; 2B 61,70; SS 48,60; 3B 36,74; B 60,80; R2 43,67; P 50,84'],
         ['中繼與補位就位', '1B 51,72; 2B 64.5,75; SS 49.5,62.5; 3B 36.5,75.5; B 64,76>66,73; R2 36,76>40,82; P 52,97; C 50,91'],
@@ -186,6 +231,10 @@
         CF: '往右外野方向補位.',
         LF: '往三壘後方移動補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/dodgers-relay-cuts-down-the-run-at-the-plate", title: "道奇中繼傳本壘觸殺" },
+        { url: "https://www.mlb.com/video/austin-hays-nabs-travis-shaw", title: "外野安打, 直傳本壘觸殺" },
+      ],
       anim: [
         ['擊球: 球飛向右外野', 'ball 72,50; RF 72,51; CF 64,44; 1B 62,73; 2B 62,70; SS 48,60; 3B 36,74; B 60,80; R2 43,67; P 49,84; LF 32,56'],
         ['中繼與補位就位', '1B 59.5,73; 2B 64.5,75; SS 49.5,62.5; 3B 36.5,75.5; B 64,76>66,73; R2 36,76>40,82; P 46,97; C 50,91; LF 30,64'],
@@ -208,6 +257,14 @@
         C: '守本壘.',
         RF: '往二壘方向移動補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/dodgers-relay-throws-out-alek-thomas-at-third-x5490", title: "道奇長打中繼傳三壘觸殺" },
+        { url: "https://www.mlb.com/video/eduardo-rodriguez-in-play-out-s-to-yandy-diaz", title: "空檔長打, 中繼傳三壘觸殺" },
+        { url: "https://www.mlb.com/marlins/video/cleveland-nabs-mullins-at-third", title: "打到全壘打牆的球, 中繼傳三壘觸殺" },
+        { url: "https://www.mlb.com/video/mlb-central-on-relay-throws", title: "教學: 中繼怎麼站, 怎麼傳" },
+        { url: "https://www.mlb.com/video/the-rundown-on-relay-fundamentals", title: "教學: 中繼與截球的觀念" },
+        { url: "https://www.mlb.com/video/how-to-play-hits-off-the-wall-c1688855983", title: "教學: 打到牆的球怎麼處理" },
+      ],
       anim: [
         ['擊球: 球飛向左中外野', 'ball 34,24; LF 34,25; CF 40,27; SS 36,46; 2B 42,54; 3B 36,74; 1B 62,72; B 64,76; C 50,91; P 40,82; RF 66,50'],
         ['雙重中繼就位', 'SS 35,42; 2B 35.5,49; 3B 36.5,75.5; 1B 52,61; B 50,62>45,67; P 37,84; CF 37,28'],
@@ -228,6 +285,14 @@
         C: '守本壘.',
         LF: '往內野左後方移動, 補位中繼的暴傳.',
       },
+      video: [
+        { url: "https://www.mlb.com/news/josh-reddick-carlos-correa-relay-vs-a-s", title: "太空人右外野長打中繼傳三壘" },
+        { url: "https://www.mlb.com/video/eduardo-rodriguez-in-play-out-s-to-yandy-diaz", title: "空檔長打, 中繼傳三壘觸殺" },
+        { url: "https://www.mlb.com/marlins/video/cleveland-nabs-mullins-at-third", title: "打到全壘打牆的球, 中繼傳三壘觸殺" },
+        { url: "https://www.mlb.com/video/mlb-central-on-relay-throws", title: "教學: 中繼怎麼站, 怎麼傳" },
+        { url: "https://www.mlb.com/video/the-rundown-on-relay-fundamentals", title: "教學: 中繼與截球的觀念" },
+        { url: "https://www.mlb.com/video/how-to-play-hits-off-the-wall-c1688855983", title: "教學: 打到牆的球怎麼處理" },
+      ],
       anim: [
         ['擊球: 球飛向右中外野', 'ball 66,24; RF 67,25; CF 60,27; 2B 58,46; SS 52,52; 3B 36,74; 1B 62,72; B 64,76; C 50,91; P 40,82; LF 36,52'],
         ['雙重中繼就位', '2B 55,43; SS 51,49; 3B 36.5,75.5; 1B 52,61; B 50,62>45,67; P 32,83; LF 40,58'],
@@ -248,6 +313,11 @@
         CF: '往右外野角落方向補位.',
         LF: '往三壘後方移動補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/dylan-cease-in-play-out-s-to-patrick-bailey-rfa9ay", title: "教士右外野 → 二壘手中繼傳本壘" },
+        { url: "https://www.mlb.com/video/how-to-play-hits-off-the-wall-c1688855983", title: "教學: 打到牆的球怎麼處理" },
+        { url: "https://www.mlb.com/video/mlb-central-on-relay-throws", title: "教學: 中繼怎麼站, 怎麼傳" },
+      ],
       anim: [
         ['擊球: 球滾向右外野角落', 'ball 82,34; RF 81,35; CF 70,32; 2B 70,54; 1B 62,74; SS 50,62; 3B 36,74; B 64,76; R1 50,62>41,70; C 50,91; P 45,86; LF 34,60'],
         ['中繼就位, 跑者衝本壘', '2B 72,51; 1B 59,74; SS 49.5,62.5; 3B 36.5,75.5; R1 36,76>42,82; B 50,62; P 46,97; LF 32,70'],
@@ -270,6 +340,9 @@
         LF: '往游擊手後方補位, 防漏接.',
         CF: '往二壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/ground-ball-demo-in-studio-42/c-1702050483", title: "教學: 內野滾地球" },
+      ],
       anim: [
         ['擊球: 游擊方向滾地球', 'ball 42,64; SS 42,64; 1B 64.5,75; 2B 52,63; 3B 37,70; P 55,78; C 58,86; B 58,84; LF 34,52; CF 46,46; RF 72,62'],
         ['傳一壘, 大家補位', 'ball 64.5,75; B 63,77; C 69,81; RF 72,79', 'B'],
@@ -289,6 +362,11 @@
         CF: '往二壘後方補位.',
         RF: '先往二壘手後方補位, 再往一壘後方移動.',
       },
+      video: [
+        { url: "https://mlb.com/mets/video/ty-france-grounds-into-a-double-play-second-baseman-jose-iglesias-to-shor", title: "大都會 4-6-3 雙殺" },
+        { url: "https://www.mlb.com/video/covering-second-base-demo", title: "教學: 雙殺怎麼補二壘" },
+        { url: "https://www.mlb.com/video/swanson-albies-demo-double-plays", title: "教學: 二游示範雙殺" },
+      ],
       anim: [
         ['擊球: 二壘方向滾地球', 'ball 57,64; 2B 57,64; SS 49.5,62.5; 1B 64.5,75; 3B 36,74; R1 58,70; B 56,86; P 54,78; C 58,86; CF 50,46; LF 40,52; RF 66,58'],
         ['傳二壘封殺', 'ball 49.5,62.5; R1 52,64; B 60,81', 'R1'],
@@ -309,6 +387,11 @@
         CF: '往二壘後方補位.',
         RF: '往二壘右後方補位, 防游擊手傳二壘的暴傳.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/thomas-saggese-grounds-into-a-double-play-shortstop-joey-ortiz-to-second", title: "釀酒人 6-4-3 雙殺" },
+        { url: "https://www.mlb.com/video/covering-second-base-demo", title: "教學: 雙殺怎麼補二壘" },
+        { url: "https://www.mlb.com/video/swanson-albies-demo-double-plays", title: "教學: 二游示範雙殺" },
+      ],
       anim: [
         ['擊球: 游擊方向滾地球', 'ball 41,64; SS 41,64; 2B 50.5,62.5; 1B 64.5,75; 3B 36,74; R1 58,70; B 56,86; P 54,78; C 58,86; CF 50,46; LF 36,54; RF 60,52'],
         ['傳二壘封殺', 'ball 50.5,62.5; R1 52,64; B 60,81', 'R1'],
@@ -330,6 +413,10 @@
         CF: '往二壘後方補位.',
         RF: '往一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/tigers-turn-2-in-the-3rd", title: "老虎 3-6-1 雙殺, 投手補一壘" },
+        { url: "https://www.mlb.com/video/mervis-starts-the-3-6-double-play", title: "小熊一壘手啟動 3-6 雙殺" },
+      ],
       anim: [
         ['擊球: 一壘方向滾地球', 'ball 60,70; 1B 60,70; SS 49.5,62.5; P 58,75; 2B 59,65; R1 58,70; B 56,86; 3B 36,74; C 58,86; LF 42,54; CF 48,50; RF 72,60'],
         ['傳二壘封殺, 投手補一壘', 'ball 49.5,62.5; R1 52,64; P 62,74>64.5,75.5; B 60,81', 'R1'],
@@ -350,6 +437,9 @@
         CF: '往二壘後方移動.',
         LF: '往內野左側移動, 視狀況補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/warming-bernabel-grounds-out-softly-first-baseman-rafael-devers-to-pitche", title: "一壘手拋給補位的投手" },
+      ],
       anim: [
         ['擊球: 一壘方向滾地球', 'ball 61,67; 1B 61,67; P 58,74; 2B 61,63; SS 49.5,62.5; B 57,84; C 58,86; RF 74,56; CF 52,44; LF 32,50'],
         ['投手補一壘接球', 'ball 64.5,75.5; P 62,74>64.5,75.5; B 63,77; C 69,81', 'B'],
@@ -370,6 +460,9 @@
         CF: '往二壘後方補位.',
         RF: '往一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/shed-long-jr-reaches-on-a-fielder-s-choice-out-shortstop-taylor-walls-to-", title: "內野前進, 游擊傳本壘觸殺" },
+      ],
       anim: [
         ['擊球: 游擊方向滾地球', 'ball 44,70; SS 44,70; R3 41,81; B 56,86; 3B 36.5,75.5; P 47,86'],
         ['傳本壘觸殺', 'ball 50,91; R3 48,88; C 50,91; B 62,79; 1B 64.5,75.5; 2B 50.5,62.5; P 47,97; LF 30,66', 'R3'],
@@ -389,6 +482,9 @@
         CF: '往二壘後方補位.',
         RF: '往一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/ground-ball-demo-in-studio-42/c-1702050483", title: "教學: 內野滾地球" },
+      ],
       anim: [
         ['擊球: 游擊方向滾地球', 'ball 42,64; SS 42,64; R3 41,81; B 56,86; 3B 36.5,75.5; 1B 64.5,75.5; 2B 50.5,62.5; P 55,78; LF 34,52; CF 46,46'],
         ['傳一壘, 放掉這一分', 'ball 64.5,75.5; B 63,77; R3 50,90; RF 71,80', 'B'],
@@ -408,6 +504,10 @@
         CF: '往二壘後方補位.',
         RF: '往一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/proper-3b-fielding-fundamentals-c2362812183", title: "教學: 三壘手站位和腳步" },
+        { url: "https://www.mlb.com/video/harold-and-buck-discuss-playing-the-hot-corner", title: "教學: 三壘手接球後轉身傳球" },
+      ],
       anim: [
         ['擊球: 三壘方向滾地球', 'ball 35,71; 3B 35,71; R2 46,66; SS 39,69; 2B 50.5,62.5; B 56,86; 1B 64.5,75.5; LF 30,58'],
         ['看住二壘跑者', 'R2 49,63; 3B 36,70; SS 36.5,75', '', 0.9],
@@ -429,6 +529,11 @@
         CF: '往二壘後方補位.',
         RF: '往一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/nationals/video/fedde-induces-5-2-3-double-play-c2501163383", title: "滿壘 5-2-3 雙殺" },
+        { url: "https://www.mlb.com/video/esteury-ruiz-grounds-into-a-double-play-pitcher-andrew-heaney-to-catcher", title: "1-2-3 雙殺: 先封殺本壘再傳一壘" },
+        { url: "https://www.mlb.com/video/proper-3b-fielding-fundamentals-c2362812183", title: "教學: 三壘手站位和腳步" },
+      ],
       anim: [
         ['擊球: 三壘正面滾地球', 'ball 37,72; 3B 37,72; R3 41,81; R2 44,67; R1 57,69; B 56,86; SS 37.5,75; 2B 50.5,62.5; P 46,88'],
         ['傳本壘封殺', 'ball 50,91; C 50,91; R3 48,88; R2 39,73; R1 51,63; B 60,81; 1B 64.5,75.5; P 47,97', 'R3'],
@@ -451,6 +556,10 @@
         CF: '往二壘後方補位.',
         RF: '往一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/cubs/video/geraldo-perdomo-out-on-a-sacrifice-bunt-pitcher-matthew-boyd-to-second-ba", title: "投手處理觸擊, 傳補一壘的二壘手" },
+        { url: "https://www.mlb.com/video/fielding-bunts-breakdown", title: "教學: 壘上有人時怎麼處理觸擊" },
+      ],
       anim: [
         ['觸擊: 球滾向投手前方', 'ball 50,82; P 50,81; 1B 60,79; 3B 41,78; 2B 63,74; SS 49.5,62.5; R1 57,69; B 56,86; LF 34,58; CF 50,48; RF 72,66'],
         ['傳一壘, 拿下確定的出局數', 'ball 64.5,75.5; 2B 64.5,75.5; B 63,77; R1 50,62; 3B 36.5,75.5; RF 71,80', 'B'],
@@ -472,6 +581,10 @@
         LF: '往前移動, 準備支援三壘.',
         RF: '往二壘右後方移動補位.',
       },
+      video: [
+        { url: "https://mlb.com/video/lars-nootbaar-caught-stealing-2nd-base-catcher-tyler-stephenson-to-second", title: "捕手阻殺盜二壘" },
+        { url: "https://www.mlb.com/bluejays/video/alejandro-kirk-throwing-out-runners-at-second-base", title: "教學: 捕手阻殺集錦" },
+      ],
       anim: [
         ['投球, 跑者起跑', 'ball 50,92.5; R1 59,71; 2B 53,63; SS 44,61; CF 50,40; P 50,79'],
         ['捕手傳二壘', 'ball 50.5,62.5; R1 51,63; 2B 50.5,62.5; SS 47,58; CF 50,48; RF 64,52; LF 34,54'],
@@ -491,6 +604,10 @@
         LF: '往前移動, 準備支援三壘.',
         RF: '往二壘右後方移動補位.',
       },
+      video: [
+        { url: "https://mlb.com/video/lars-nootbaar-caught-stealing-2nd-base-catcher-tyler-stephenson-to-second", title: "捕手阻殺盜二壘" },
+        { url: "https://www.mlb.com/bluejays/video/alejandro-kirk-throwing-out-runners-at-second-base", title: "教學: 捕手阻殺集錦" },
+      ],
       anim: [
         ['投球, 跑者起跑', 'ball 50,92.5; R1 59,71; SS 47,62; 2B 57,62; CF 50,40; P 50,79'],
         ['捕手傳二壘', 'ball 49.5,62.5; R1 51,63; SS 49.5,62.5; 2B 53,57; CF 50,48; LF 38,52; RF 64,54'],
@@ -510,6 +627,10 @@
         LF: '往三壘後方移動補位.',
         RF: '往二壘右後方移動補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/buck-and-billy-break-down-defending-the-double-steal", title: "教學: 一三壘雙盜壘怎麼守" },
+        { url: "https://www.mlb.com/video/harold-and-buck-break-down-1st-and-3rd-situations", title: "教學: 一三壘有人怎麼守" },
+      ],
       anim: [
         ['投球, 一壘跑者起跑', 'ball 50,92.5; R1 59,71; R3 38,79; 2B 53,63; SS 45,62; 3B 36,74; CF 50,40; P 50,80'],
         ['直接傳二壘觸殺, 三出局', 'ball 50.5,62.5; R1 51,63; R3 43,84; 2B 50.5,62.5; SS 47,58; CF 50,48', 'R1'],
@@ -530,6 +651,10 @@
         LF: '往三壘後方補位.',
         RF: '往二壘右後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/buck-and-billy-break-down-defending-the-double-steal", title: "教學: 一三壘雙盜壘怎麼守" },
+        { url: "https://www.mlb.com/video/harold-and-buck-break-down-1st-and-3rd-situations", title: "教學: 一三壘有人怎麼守" },
+      ],
       anim: [
         ['投球, 一壘跑者起跑', 'ball 50,92.5; R1 59,71; R3 38,79; 2B 51,66; SS 48,63; P 50,80'],
         ['傳向二壘, 三壘跑者衝本壘', 'ball 51,68; 2B 51,68; R3 44,84; SS 49.5,62.5; R1 53,64; CF 50,46'],
@@ -550,6 +675,9 @@
         CF: '往二壘後方補位.',
         RF: '往一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/hill-tags-mancini-at-home", title: "暴投, 投手補本壘觸殺" },
+      ],
       anim: [
         ['暴投, 球彈到後方', 'ball 50,92>58,99; C 55,97; R3 41,81; P 50,84'],
         ['捕手追球, 投手補本壘', 'C 58,98.5; P 50,90.5; R3 46,86; 1B 56,86; 3B 41,82; SS 36.5,75.5'],
@@ -572,6 +700,9 @@
         LF: '往中外野方向補位.',
         RF: '往中外野方向補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/ty-tice-in-play-out-s-to-michael-brantley-x0686", title: "外野接殺後傳本壘, 觸殺觸壘起跑的跑者" },
+      ],
       anim: [
         ['高飛球', 'ball 52,40; CF 53,38; LF 42,40; RF 60,40; R3 36,76; 1B 56,73; B 58,82; 3B 36.5,75; SS 44,66; 2B 50.5,62.5; P 50,84'],
         ['接殺, 跑者觸壘起跑', 'ball 52,43; CF 52,43; 1B 51,72; R3 41,81; P 47,97; C 50,91; B 60,80', 'B'],
@@ -592,6 +723,9 @@
         CF: '往二壘後方補位.',
         LF: '往三壘方向補位.',
       },
+      video: [
+        { url: "https://mlb.com/video/salvador-perez-pops-out-to-first-baseman-carlos-santana-in-foul-territory-fcueem", title: "一壘手追界外高飛球" },
+      ],
       anim: [
         ['界外高飛球', 'ball 61,85; 1B 61,85; C 57,88; P 53,85; 2B 64.5,75.5; SS 49.5,62.5; RF 72,70; B 56,86'],
         ['一壘手接殺, 投手補本壘', 'C 56,90; P 50,91', 'B'],
@@ -611,6 +745,9 @@
         C: '沿一壘線跑到一壘後方補位.',
         RF: '往二壘方向補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/yonder-and-cy-demo-a-tricky-pop-fly", title: "教學: 內外野之間的小飛球怎麼喊" },
+      ],
       anim: [
         ['小飛球', 'ball 36,52; LF 36,52; SS 38,55; 3B 35,62; CF 40,46; 2B 50.5,62.5; B 60,80; C 58,86; P 50,70; RF 64,52'],
         ['左外野手接殺', 'SS 40,58; 3B 36.5,75.5; B 64,76', 'B'],
@@ -630,6 +767,9 @@
         P: '移到內野中間.',
         C: '沿一壘線跑到一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/yonder-and-cy-demo-a-tricky-pop-fly", title: "教學: 內外野之間的小飛球怎麼喊" },
+      ],
       anim: [
         ['高飛球飛向左中外野', 'ball 38,28; CF 38,28; LF 34,32; RF 60,36; SS 40,52; 2B 50.5,62.5; B 64,76; C 60,86; P 50,70'],
         ['中外野手接殺, 左外野手在後方補位', 'LF 37,24; B 60,72', 'B'],
@@ -649,6 +789,9 @@
         P: '移到內野中間.',
         C: '沿一壘線跑到一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/yonder-and-cy-demo-a-tricky-pop-fly", title: "教學: 內外野之間的小飛球怎麼喊" },
+      ],
       anim: [
         ['小飛球飛向二壘後方', 'ball 54,50; CF 54,50; 2B 56,53; SS 49.5,62.5; RF 62,44; LF 40,42; B 64,76; P 50,70; C 60,86'],
         ['中外野手接殺', '2B 59,55; B 60,72', 'B'],
@@ -670,6 +813,10 @@
         CF: '往二壘後方補位.',
         RF: '往一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/rays-nab-walker-in-a-pickle-c2503752683", title: "三壘和本壘之間的夾殺" },
+        { url: "https://mlb.com/video/mlb-tonight-crew-on-rundowns", title: "教學: 夾殺怎麼站, 怎麼傳" },
+      ],
       anim: [
         ['投手前滾地球, 跑者衝出', 'ball 50,80; P 50,80; R3 42,82; B 56,86; 3B 36.5,75.5; SS 39,70; 1B 64.5,75.5; 2B 50.5,62.5'],
         ['投手拿球把跑者往三壘趕', 'ball 45,83; P 45,83; R3 39,79; C 48,87; B 62,79; LF 30,66'],
@@ -690,6 +837,11 @@
         CF: '往二壘後方補位.',
         RF: '往一壘後方補位.',
       },
+      video: [
+        { url: "https://www.mlb.com/video/reds-execute-perfect-rundown", title: "牽制後一二壘之間的夾殺" },
+        { url: "https://mlb.com/video/mlb-tonight-crew-on-rundowns", title: "教學: 夾殺怎麼站, 怎麼傳" },
+        { url: "https://www.mlb.com/video/picking-off-runners", title: "教學: 投手牽制" },
+      ],
       anim: [
         ['牽制一壘', 'ball 64.5,75.5; R1 59,71; 1B 64.5,75.5'],
         ['跑者衝二壘, 傳給游擊手', 'R1 55,67; ball 49.5,62.5; SS 49.5,62.5; 2B 63,73; P 60,75; C 60,86'],

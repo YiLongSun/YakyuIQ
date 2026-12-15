@@ -13,7 +13,7 @@
   const PLAYS = YQ.PLAYS || {};
   const MODE_NAME = { basic: '基礎題', advanced: '進階題', review: '錯題複習', single: '指定題目' };
 
-  /* 題目編號: YQ-<題目 id>-<守位>, 例如 YQ-ADV-017-SS. 同一題不同守位的視野不同, 所以編號包含守位. */
+  /* 題目編號: YQ-<題目 id>-<守位>, 例如 YQ-ADV-014-SS. 同一題不同守位的視野不同, 所以編號包含守位. */
   const codeOf = (q, pos) => 'YQ-' + q.id.toUpperCase() + '-' + pos;
   function parseCode(raw) {
     let c = String(raw || '').trim().toUpperCase().replace(/[\s_]+/g, '-').replace(/^YQ-?/, '');
@@ -23,9 +23,11 @@
     const tryId = (id) => ALL.find((q) => q.id.toUpperCase() === id);
     let q = m ? tryId(c.slice(0, -m[0].length)) : null;
     if (q) pos = m[1];
-    else q = tryId(c); // 沒有守位時, 用第一個標籤守位
+    else q = tryId(c); // 沒有守位時, 用這題問的守位
     if (!q) return null;
-    return { q, pos: pos || q.positions[0] };
+    // 每題只問特定守位; 舊編號帶了別的守位時, 改用這題問的守位
+    if (!pos || q.positions.indexOf(pos) < 0) pos = q.positions[0];
+    return { q, pos };
   }
 
   // 選守位畫面的按鈕位置 (比實際站位分散一點, 手機上才不會重疊)
@@ -39,7 +41,8 @@
     const p = PLAYS[q.play] || {};
     return Object.assign({}, p, q.override || {});
   };
-  const basicPositions = () => F.POSITIONS.filter((p) => ALL.some((q) => q.level === 'basic' && q.positions[0] === p));
+  const openPositions = (level) => F.POSITIONS.filter((p) => ALL.some((q) => q.level === level && q.positions.indexOf(p) >= 0));
+  const videosOf = (q) => { const v = q.video || (PLAYS[q.play] || {}).video; return v ? [].concat(v) : []; };
 
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
   function stopAnim() { if (anim) { anim.destroy(); anim = null; } }
@@ -57,11 +60,11 @@
       '<p class="sub">乙組棒球守備觀念練習: 看狀況, 做判斷, 看全場怎麼跑位.</p></div>' +
       '<div class="menu">' +
       '<button class="big" data-go="#/pick/basic"><b>基礎題</b><small>依你的守位, 每輪 10 題, ★ ~ ★★</small></button>' +
-      '<button class="big" data-go="#/pick/advanced"><b>進階題</b><small>' + nAdv + ' 題共用題庫, 每輪抽 10 題, ★★ ~ ★★★</small></button>' +
+      '<button class="big" data-go="#/pick/advanced"><b>進階題</b><small>依你的守位, 共 ' + nAdv + ' 題, 每輪 10 題, ★★ ~ ★★★</small></button>' +
       '<button class="big alt" data-go="#/review"' + (nWrong ? '' : ' disabled') + '><b>錯題複習</b><small>' + (nWrong ? '錯題本有 ' + nWrong + ' 題, 連續答對 2 次就移出' : '目前沒有錯題') + '</small></button>' +
       '</div>' +
       '<form class="find" autocomplete="off"><label for="code">輸入題目編號, 直接作答那一題</label>' +
-      '<div class="find-row"><input id="code" name="code" placeholder="例如 YQ-ADV-017-SS" autocapitalize="characters" spellcheck="false">' +
+      '<div class="find-row"><input id="code" name="code" placeholder="例如 YQ-ADV-014-SS" autocapitalize="characters" spellcheck="false">' +
       '<button class="btn primary" type="submit">前往</button></div><p class="find-err" hidden>找不到這個題目編號, 請再確認一次.</p></form>' +
       (hasStats
         ? '<h2>我的答對率</h2><table class="stats"><thead><tr><th>守位</th><th>基礎</th><th>進階</th></tr></thead><tbody>' +
@@ -93,7 +96,7 @@
 
   /* ---------------- 選守位 ---------------- */
   function renderPick(mode) {
-    const open = mode === 'basic' ? basicPositions() : F.POSITIONS.slice();
+    const open = openPositions(mode);
     const btns = F.POSITIONS.map((p) => {
       const xy = PICK_XY[p];
       const ok = open.indexOf(p) >= 0;
@@ -106,8 +109,8 @@
       '<section class="pick">' +
       '<div class="topbar"><button class="icon" data-go="#/" aria-label="回首頁">←</button><h1>' + MODE_NAME[mode] + ': 選你的守位</h1></div>' +
       '<div class="pick-field"><svg viewBox="0 6 100 94" aria-hidden="true">' + F.fieldBaseSVG() + '</svg>' + btns + '</div>' +
-      (mode === 'basic' && open.length < 9 ? '<p class="note">灰色守位的基礎題還在製作中, 可以先玩進階題.</p>' : '') +
-      (mode === 'advanced' ? '<p class="note">進階題每題都標了主要處理球的 3 個守位, 會先抽和你守位有關的題目. 解答一律說明 9 個人怎麼跑.</p>' : '') +
+      (open.length < 9 ? '<p class="note">灰色守位的題目還在製作中.</p>' : '') +
+      (mode === 'advanced' ? '<p class="note">進階題只問你選的守位, 沒做過的題目先出. 解答一律說明 9 個人怎麼跑.</p>' : '') +
       '</section>';
     app.querySelectorAll('[data-pos]').forEach((b) => b.addEventListener('click', () => startQuiz(mode, b.getAttribute('data-pos'))));
   }
@@ -222,7 +225,7 @@
         '<tr class="' + (p === pos ? 'me' : '') + '"><th>' + F.POS_NAME[p] + '</th><td>' + esc(roles[p] || '') + '</td></tr>').join('') +
       '</tbody></table>' +
       '<h3>跑位動畫</h3><div class="anim"></div>' +
-      (q.video && q.video.url ? '<a class="btn video" href="' + esc(q.video.url) + '" target="_blank" rel="noopener">▶ 看真實比賽' + (q.video.title ? ': ' + esc(q.video.title) : '') + '</a>' : '') +
+      (videosOf(q).length ? '<div class="videos">' + videosOf(q).map(videoLink).join('') + '</div>' : '') +
       '<p class="report"><a href="' + issueUrl(q, pos) + '" target="_blank" rel="noopener">這題有錯?</a> <span class="qid">' + esc(q.id) + '</span>' +
       (q.ref ? ' <span class="ref">參考: ' + esc(q.ref) + '</span>' : '') + '</p>' +
       '<div class="next-wrap"><button class="btn primary next" data-act="next">' + (last ? '看結算' : '下一題') + ' →</button></div>';
@@ -232,6 +235,13 @@
       const v = app.querySelector('.verdict');
       if (v) v.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }, 60);
+  }
+  /* 示範影片: 題目的 video 優先, 沒有就用情境 (play) 的 video. 一支 { url, title, start } 或多支 [...] (start = 從第幾秒開始, 只支援 YouTube) */
+  function videoLink(v) {
+    if (!v || !v.url || !/^https:\/\//.test(v.url)) return '';
+    let url = v.url;
+    if (v.start && /youtu\.?be/.test(url)) url += (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + (v.start | 0);
+    return '<a class="btn video" href="' + esc(url) + '" target="_blank" rel="noopener">&lt;看 MLB 怎麼守&gt;' + (v.title ? ' ' + esc(v.title) : '') + '</a>';
   }
   function keyName(k) {
     return { score: '比分', inning: '局數', outs: '出局數', runners: '壘上跑者', batter: '棒次', bats: '左右打', count: '球數', clock: '比賽時間' }[k] || k;
