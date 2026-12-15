@@ -90,7 +90,7 @@
     });
   }
   function footer() {
-    return '<footer class="foot">' + NAME + ' 採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC 4.0</a> 授權. ' +
+    return '<footer class="foot">' + NAME + ' 採用 <a href="https://github.com/' + REPO + '/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> 授權. 示範影片連結到 MLB.com, 影片版權屬於 MLB. ' +
       '<a href="https://github.com/' + REPO + '" target="_blank" rel="noopener">GitHub</a></footer>';
   }
 
