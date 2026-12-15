@@ -5,11 +5,28 @@
   const YQ = (window.YQ = window.YQ || {});
   const F = YQ.Field, S = YQ.Store;
   const REPO = 'YiLongSun/YakyuIQ';
+  const SITE = 'https://yilongsun.github.io/YakyuIQ/';
+  const NAME = '河濱棒球 IQ';
   const app = document.getElementById('app');
 
   const ALL = (YQ.QUESTIONS || []).slice();
   const PLAYS = YQ.PLAYS || {};
-  const MODE_NAME = { basic: '基礎題', advanced: '進階題', review: '錯題複習' };
+  const MODE_NAME = { basic: '基礎題', advanced: '進階題', review: '錯題複習', single: '指定題目' };
+
+  /* 題目編號: YQ-<題目 id>-<守位>, 例如 YQ-ADV-017-SS. 同一題不同守位的視野不同, 所以編號包含守位. */
+  const codeOf = (q, pos) => 'YQ-' + q.id.toUpperCase() + '-' + pos;
+  function parseCode(raw) {
+    let c = String(raw || '').trim().toUpperCase().replace(/[\s_]+/g, '-').replace(/^YQ-?/, '');
+    if (!c) return null;
+    let pos = null;
+    const m = c.match(/-(P|C|1B|2B|3B|SS|LF|CF|RF)$/);
+    const tryId = (id) => ALL.find((q) => q.id.toUpperCase() === id);
+    let q = m ? tryId(c.slice(0, -m[0].length)) : null;
+    if (q) pos = m[1];
+    else q = tryId(c); // 沒有守位時, 用第一個標籤守位
+    if (!q) return null;
+    return { q, pos: pos || q.positions[0] };
+  }
 
   // 選守位畫面的按鈕位置 (比實際站位分散一點, 手機上才不會重疊)
   const PICK_XY = { P: [50, 77], C: [50, 93], '1B': [74, 72], '2B': [62, 55], '3B': [26, 72], SS: [38, 55], LF: [20, 36], CF: [50, 24], RF: [80, 36] };
@@ -36,13 +53,16 @@
     const hasStats = Object.keys(st).length > 0;
     app.innerHTML =
       '<section class="home">' +
-      '<div class="hero"><img src="assets/logo.svg" alt="" class="logo"><h1>YakyuIQ</h1>' +
+      '<div class="hero"><img src="assets/logo.svg" alt="" class="logo"><h1>YakyuIQ</h1><p class="cname">' + NAME + '</p>' +
       '<p class="sub">乙組棒球守備觀念練習: 看狀況, 做判斷, 看全場怎麼跑位.</p></div>' +
       '<div class="menu">' +
       '<button class="big" data-go="#/pick/basic"><b>基礎題</b><small>依你的守位, 每輪 10 題, ★ ~ ★★</small></button>' +
       '<button class="big" data-go="#/pick/advanced"><b>進階題</b><small>' + nAdv + ' 題共用題庫, 每輪抽 10 題, ★★ ~ ★★★</small></button>' +
       '<button class="big alt" data-go="#/review"' + (nWrong ? '' : ' disabled') + '><b>錯題複習</b><small>' + (nWrong ? '錯題本有 ' + nWrong + ' 題, 連續答對 2 次就移出' : '目前沒有錯題') + '</small></button>' +
       '</div>' +
+      '<form class="find" autocomplete="off"><label for="code">輸入題目編號, 直接作答那一題</label>' +
+      '<div class="find-row"><input id="code" name="code" placeholder="例如 YQ-ADV-017-SS" autocapitalize="characters" spellcheck="false">' +
+      '<button class="btn primary" type="submit">前往</button></div><p class="find-err" hidden>找不到這個題目編號, 請再確認一次.</p></form>' +
       (hasStats
         ? '<h2>我的答對率</h2><table class="stats"><thead><tr><th>守位</th><th>基礎</th><th>進階</th></tr></thead><tbody>' +
           F.POSITIONS.filter((p) => st[p]).map((p) => '<tr><td>' + F.POS_NAME[p] + '</td><td>' + pct(st[p].basic) + '</td><td>' + pct(st[p].advanced) + '</td></tr>').join('') +
@@ -52,14 +72,22 @@
       '<li>選基礎題或進階題, 再選你的守位.</li>' +
       '<li>畫面上方是你守位看出去的視野, 圓圈是球的落點.</li>' +
       '<li>讀記分板與打擊狀況, 從 4 個選項選出正確的動作.</li>' +
-      '<li>看解答, 全員任務表與俯視跑位動畫: 每一球, 9 個人都要動.</li></ol>' +
+      '<li>看解答, 全員任務表與俯視跑位動畫: 每一球, 9 個人都要動.</li>' +
+      '<li>對答案有疑問? 按題目上方的 "複製題目", 貼到 LINE 和隊友討論. 隊友在首頁輸入題目編號, 就能做同一題.</li></ol>' +
       '<p class="rules">題目依乙組常見規則設計: 打 7 局或比賽滿 2.5 小時不進新局, 沒有延長賽, 使用指定打擊.</p></div>' +
       '<p class="note">作答紀錄只存在這台裝置的瀏覽器裡, 換手機或清除瀏覽器資料就會消失. <a href="#/settings">設定</a></p>' +
       footer() +
       '</section>';
+    const form = app.querySelector('.find');
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const hit = parseCode(form.code.value);
+      if (!hit) { form.querySelector('.find-err').hidden = false; return; }
+      go('#/q/' + codeOf(hit.q, hit.pos));
+    });
   }
   function footer() {
-    return '<footer class="foot">題目內容 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC 4.0</a>, 程式碼 MIT. ' +
+    return '<footer class="foot">' + NAME + ' 採用 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC 4.0</a> 授權. ' +
       '<a href="https://github.com/' + REPO + '" target="_blank" rel="noopener">GitHub</a></footer>';
   }
 
@@ -95,7 +123,7 @@
     if (!list.length) { go('#/'); return; }
     quiz = { mode, pos, list, i: 0, answers: [] };
     if (location.hash === '#/quiz') renderQuiz();
-    else if (location.hash === '#/review') location.replace('#/quiz');
+    else if (location.hash === '#/review' || location.hash.indexOf('#/q/') === 0) location.replace('#/quiz');
     else location.hash = '#/quiz';
   }
 
@@ -141,6 +169,7 @@
       '<section class="quiz">' +
       '<div class="qbar"><button class="icon" data-act="quit" aria-label="結束這一輪">✕</button>' +
       '<span class="prog">' + MODE_NAME[quiz.mode] + ' · ' + F.POS_NAME[pos] + ' · ' + (quiz.i + 1) + ' / ' + quiz.list.length + '</span>' + stars(q.stars) + '</div>' +
+      '<div class="qcode"><span>題目編號 <b>' + codeOf(q, pos) + '</b></span><button type="button" class="copy" data-act="copy">複製題目</button></div>' +
       '<div class="view">' + F.viewSVG(pos, play) + '</div>' +
       scoreboard(q, showAll, play) +
       '<p class="play-text">' + esc(q.text || play.text) + '</p>' +
@@ -212,6 +241,58 @@
     const body = '題目: ' + q.id + '\n守位: ' + pos + '\n\n哪裡有錯:\n\n正確應該是:\n';
     return 'https://github.com/' + REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
   }
+  function situationText(q, play) {
+    const s = q.situation || {};
+    const r = play.runners || [];
+    const parts = [];
+    if (s.score) parts.push('比分 我隊 ' + s.score[0] + ' : ' + s.score[1] + ' 對手');
+    if (s.inning) parts.push(s.inning + ' 局' + (s.half === 'bottom' ? '下' : '上'));
+    parts.push((s.outs || 0) + ' 出局');
+    parts.push(r.length ? r.join(', ') + ' 壘有人' : '壘上無人');
+    if (s.batter) parts.push('第 ' + s.batter + ' 棒 ' + (s.bats === 'L' ? '左打' : '右打'));
+    if (s.count) parts.push(s.count[1] + ' 好 ' + s.count[0] + ' 壞');
+    if (s.clock) parts.push(s.clock);
+    return parts.join(' | ');
+  }
+  function questionText() {
+    const item = quiz.list[quiz.i];
+    const q = item.q, pos = item.pos, play = playOf(q);
+    const code = codeOf(q, pos);
+    const lines = [
+      '[' + NAME + '] 題目編號 ' + code,
+      '守位: ' + F.POS_NAME[pos] + ' (' + (q.level === 'basic' ? '基礎題' : '進階題') + ' ' + '★'.repeat(q.stars) + ')',
+      '狀況: ' + situationText(q, play),
+      '打擊: ' + (q.text || play.text),
+      '問題: ' + q.question,
+    ];
+    quiz.order.forEach((oi, k) => lines.push((k + 1) + '. ' + q.options[oi].text));
+    const a = quiz.answers[quiz.i];
+    if (quiz.answered && a) {
+      const ci = q.options.findIndex((o) => o.correct);
+      lines.push('我選了 ' + (quiz.order.indexOf(a.choice) + 1) + ', 網站的正解是 ' + (quiz.order.indexOf(ci) + 1) + '.');
+    }
+    const base = /^https?:/.test(location.protocol) ? location.href.split('#')[0] : SITE;
+    lines.push('在首頁輸入題目編號, 或打開這個連結作答: ' + base + '#/q/' + code);
+    return lines.join('\n');
+  }
+  function copyQuestion(btn) {
+    const text = questionText();
+    const done = (ok) => {
+      btn.textContent = ok ? '已複製 ✓' : '複製失敗';
+      setTimeout(() => { btn.textContent = '複製題目'; }, 1800);
+    };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done(true), fallback);
+    else fallback();
+  }
   function next() {
     if (!quiz || !quiz.answered) return;
     stopAnim();
@@ -238,15 +319,18 @@
       }).join('') + '</ol>' +
       '<div class="menu">' +
       (wrongItems.length ? '<button class="big" data-act="redo-wrong"><b>複習本輪錯題</b><small>' + wrongItems.length + ' 題</small></button>' : '') +
-      (quiz.mode === 'review'
+      (quiz.mode === 'single'
+        ? '<button class="big" data-go="#/pick/' + quiz.list[0].q.level + '"><b>繼續練習' + MODE_NAME[quiz.list[0].q.level] + '</b></button>'
+        : quiz.mode === 'review'
         ? '<button class="big" data-act="again"><b>再複習一輪</b></button>'
         : '<button class="big" data-act="again"><b>再來一輪</b><small>' + F.POS_NAME[quiz.pos] + '</small></button>' +
           '<button class="big alt" data-go="#/pick/' + quiz.mode + '"><b>換守位</b></button>') +
       '<button class="big alt" data-go="#/"><b>回首頁</b></button>' +
       '</div></section>';
     const btnW = app.querySelector('[data-act="redo-wrong"]');
-    if (btnW) btnW.addEventListener('click', () => startQuiz(quiz.mode, quiz.pos, wrongItems));
-    app.querySelector('[data-act="again"]').addEventListener('click', () => startQuiz(quiz.mode, quiz.pos));
+    if (btnW) btnW.addEventListener('click', () => startQuiz(quiz.mode === 'single' ? 'review' : quiz.mode, quiz.pos, wrongItems));
+    const again = app.querySelector('[data-act="again"]');
+    if (again) again.addEventListener('click', () => startQuiz(quiz.mode, quiz.pos));
     window.scrollTo(0, 0);
   }
 
@@ -276,9 +360,13 @@
     else if (h === '#/quiz') renderQuiz();
     else if (h === '#/result') renderResult();
     else if (h === '#/review') startQuiz('review', null);
+    else if (h.indexOf('#/q/') === 0) {
+      const hit = parseCode(decodeURIComponent(h.slice(4)));
+      if (hit) startQuiz('single', hit.pos, [hit]); else go('#/');
+    }
     else if (h === '#/settings') renderSettings();
     else renderHome();
-    document.title = 'YakyuIQ 守備觀念練習';
+    document.title = 'YakyuIQ ' + NAME;
   }
 
   app.addEventListener('click', (ev) => {
@@ -288,6 +376,7 @@
     if (!a) return;
     const act = a.getAttribute('data-act');
     if (act === 'next') next();
+    else if (act === 'copy') copyQuestion(a);
     else if (act === 'quit') { quiz && quiz.answers.length ? go('#/result') : go('#/'); }
   });
   document.addEventListener('keydown', (ev) => {

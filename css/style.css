@@ -40,6 +40,7 @@ button:disabled { cursor: default; }
 .hero { text-align: center; padding: 18px 0 6px; }
 .hero .logo { width: 64px; height: 64px; }
 .hero h1 { font-size: 1.9rem; letter-spacing: .02em; margin-top: 4px; }
+.hero .cname { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--brand); }
 .hero .sub { color: var(--muted); margin: 4px 0 0; }
 .menu { display: grid; gap: 10px; margin: 18px 0; }
 .big {
@@ -58,6 +59,12 @@ button:disabled { cursor: default; }
 .howto ol { padding-left: 1.3em; margin: 0; }
 .howto .rules { font-size: .9rem; color: var(--muted); }
 .foot { margin-top: 28px; font-size: .8rem; color: var(--muted); text-align: center; }
+
+.find { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.find label { font-weight: 600; font-size: .95rem; }
+.find-row { display: flex; gap: 8px; margin-top: 8px; }
+.find input { flex: 1; min-width: 0; min-height: 48px; padding: 8px 12px; font: inherit; font-size: 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); text-transform: uppercase; }
+.find-err { color: var(--ng); font-size: .85rem; margin: 6px 0 0; }
 
 /* ---------- 共用 ---------- */
 .topbar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
@@ -95,6 +102,9 @@ button:disabled { cursor: default; }
 .quiz { padding-bottom: 8px; }
 .qbar { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .qbar .prog { flex: 1; font-size: .88rem; color: var(--muted); }
+.qcode { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .8rem; color: var(--muted); margin-bottom: 6px; }
+.qcode b { color: var(--fg); font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: .02em; }
+.copy { min-height: 40px; padding: 4px 12px; border-radius: 18px; border: 1px solid var(--brand); background: transparent; color: var(--brand); font-size: .85rem; white-space: nowrap; }
 .view { border-radius: var(--radius); overflow: hidden; background: var(--sky2); }
 .view-svg { display: block; width: 100%; height: auto; max-height: 30vh; }
 .v-foul { fill: var(--foul); } .v-grass { fill: var(--grass); } .v-grass2 { fill: var(--grass2); } .v-dirt { fill: var(--dirt); }

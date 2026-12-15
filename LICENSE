@@ -1,30 +1,11 @@
-YakyuIQ 採用雙授權:
+河濱棒球 IQ (YakyuIQ)
+Copyright (c) 2026 YiLongSun
 
-1. 程式碼 (src/, css/, tests/, index.html 及其他程式檔案) 採用 MIT License.
-2. 題目內容 (data/ 資料夾內的情境, 題目, 說明文字) 採用
-   Creative Commons 姓名標示-非商業性 4.0 國際 (CC BY-NC 4.0).
-   https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant
+本專案的全部內容, 包括程式碼, 題目, 說明文字與圖像, 皆採用
+Creative Commons 姓名標示-非商業性 4.0 國際 授權條款 (CC BY-NC 4.0).
 
--------------------------------------------------------------------------------
+This work, including all source code, questions, text and images, is licensed
+under the Creative Commons Attribution-NonCommercial 4.0 International License.
 
-MIT License
-
-Copyright (c) 2026 YakyuIQ contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+授權摘要 (中文): https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant
+完整法律條款: https://creativecommons.org/licenses/by-nc/4.0/legalcode

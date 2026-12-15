@@ -201,7 +201,7 @@
     if (play.ball) {
       const L = play.ball, from = play.from || [50, 89];
       const dist = Math.hypot(L[0] - from[0], L[1] - from[1]);
-      const apex = (APEX[play.type] || 0.2) * dist + (play.type === 'pop' ? 6 : 0);
+      const apex = (play.type in APEX ? APEX[play.type] : 0.2) * dist + (play.type === 'pop' ? 6 : 0);
       const pts = [];
       for (let i = 0; i <= 30; i++) {
         const t = i / 30;
