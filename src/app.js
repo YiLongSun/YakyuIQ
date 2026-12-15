@@ -6,7 +6,7 @@
   const F = YQ.Field, S = YQ.Store;
   const REPO = 'YiLongSun/YakyuIQ';
   const SITE = 'https://yilongsun.github.io/YakyuIQ/';
-  const NAME = '河濱棒球 IQ';
+  const NAME = '野球智慧';
   const app = document.getElementById('app');
 
   const ALL = (YQ.QUESTIONS || []).slice();

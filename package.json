@@ -1,7 +1,7 @@
 {
   "name": "yakyuiq",
   "private": true,
-  "description": "河濱棒球 IQ (YakyuIQ): 乙組棒球守備觀念練習網站",
+  "description": "野球智慧 (YakyuIQ): 乙組棒球守備觀念練習網站",
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
