@@ -187,7 +187,10 @@ button:disabled { cursor: default; }
 .a-trail { fill: none; stroke-width: .45; stroke-dasharray: 1.2 1; }
 .a-trail-fielder { stroke: #bfe0ff; } .a-trail-runner { stroke: #ffb3b3; } .a-trail-ball { stroke: #fff59d; stroke-width: .6; }
 
-.video { margin-top: 12px; width: 100%; }
+.video { margin-top: 12px; width: 100%; justify-content: space-between; gap: 10px; text-align: left; border: 2px solid var(--brand); color: var(--brand); font-weight: 500; box-shadow: 0 2px 0 var(--line); }
+.video b { font-weight: 700; }
+.video .v-play { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: var(--card); font-size: .9rem; padding-left: 2px; }
+.video:hover, .video:active { background: var(--ok-bg); }
 .report { font-size: .85rem; color: var(--muted); margin-top: 14px; }
 .report .qid, .report .ref { margin-left: 8px; }
 .next-wrap { position: sticky; bottom: 0; padding: 10px 0 calc(6px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 30%); }

@@ -241,7 +241,7 @@
     if (!v || !v.url || !/^https:\/\//.test(v.url)) return '';
     let url = v.url;
     if (v.start && /youtu\.?be/.test(url)) url += (url.indexOf('?') >= 0 ? '&' : '?') + 't=' + (v.start | 0);
-    return '<a class="btn video" href="' + esc(url) + '" target="_blank" rel="noopener">&lt;看 MLB 怎麼守&gt;' + (v.title ? ' ' + esc(v.title) : '') + '</a>';
+    return '<a class="btn video" href="' + esc(url) + '" target="_blank" rel="noopener"><span class="v-txt"><b>🎬 看 MLB 怎麼守 🎬</b>' + (v.title ? ' ' + esc(v.title) : '') + '</span><span class="v-play" aria-hidden="true">▶</span></a>';
   }
   function keyName(k) {
     return { score: '比分', inning: '局數', outs: '出局數', runners: '壘上跑者', batter: '棒次', bats: '左右打', count: '球數', clock: '比賽時間' }[k] || k;
