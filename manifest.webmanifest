@@ -1,0 +1,10 @@
+{
+  "name": "YakyuIQ 守備觀念練習",
+  "short_name": "YakyuIQ",
+  "lang": "zh-Hant-TW",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f2",
+  "theme_color": "#0f5132",
+  "icons": [{ "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

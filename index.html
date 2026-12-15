@@ -1,134 +1,30 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#081A12">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>美樂鷹棒球人生 PangKiuLife</title>
-  <meta name="description" content="從加入乙組球隊開始, 在工作, 家庭, 啤酒與球場之間求生存的棒球人生模擬器.">
-  <meta property="og:title" content="美樂鷹棒球人生 PangKiuLife">
-  <meta property="og:description" content="美樂鷹棒球人生模擬器. 在加班, 約會, 顧小孩與膝蓋的夾擊下, 你能打出多少 WAR, 收集多少手套?">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>YakyuIQ 守備觀念練習</title>
+  <meta name="description" content="乙組棒球守備觀念練習: 用情境選擇題學會每一球的跑位與補位.">
+  <meta name="theme-color" content="#0f5132">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/logo.svg">
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="src/main.js"></script>
 </head>
-
 <body>
-  <!-- 版面配置參考原作 YaKyoLife: 手機單欄 (記分板置頂, 操作區置底), 桌面三欄 -->
+  <main id="app" class="wrap"><p class="loading">載入中...</p></main>
+  <noscript><p class="wrap">這個網站需要啟用 JavaScript.</p></noscript>
 
-  <!-- ========== 開始畫面 ========== -->
-  <div id="start">
-    <div class="wrap">
-      <h1 class="lockup">
-        <span class="wm">美樂鷹棒球人生</span>
-        <span class="wm-en">PangKiuLife</span>
-        <span class="lockup-sub"><i></i><em id="start-sub">棒球人生模擬器</em><i></i></span>
-      </h1>
-      <p class="sub">25 歲入隊 → 週六練球, 週日比賽 → 加班, 約會, 顧小孩 → 最多打到 45 歲. 比的不只是 WAR, 還有手套, 老婆, 小孩, 跟身上的傷.</p>
-
-      <form class="start-form" id="start-form" autocomplete="off">
-        <div class="field"><label for="in-name">球員資料</label>
-          <div class="player-id-input">
-            <input id="in-name" maxlength="10" placeholder="姓名" aria-label="球員姓名">
-            <div class="jersey-input"><span aria-hidden="true">#</span><input id="in-number" maxlength="2" inputmode="numeric" pattern="[0-9]*" placeholder="背號" aria-label="背號"></div>
-          </div>
-        </div>
-        <div class="field"><label>第一守備位置</label><div class="seg" id="seg-pos1"></div></div>
-        <div class="field"><label>第二守備位置</label><div class="seg" id="seg-pos2"></div>
-          <p class="seed-hint">每個人都可以投球, 每年再決定要二刀流, 專心投球, 還是專心守備.</p>
-        </div>
-        <div class="field"><label>正職</label><div class="seg" id="seg-job"></div>
-          <p class="seed-hint" id="job-desc"></p>
-        </div>
-        <div class="field"><label for="in-partner">感情狀態</label>
-          <div class="select-wrap"><select id="in-partner"></select></div>
-        </div>
-        <div class="field"><label for="in-seed">世界種子</label>
-          <div class="seed-input-row">
-            <input id="in-seed" maxlength="20" aria-label="種子碼">
-            <button type="button" id="seed-re">換一個</button>
-          </div>
-          <p class="seed-hint">相同種子 + 相同選擇 = 相同人生 (可以輸入隊友的種子碼來比較)</p>
-        </div>
-      </form>
-    </div>
-    <footer id="start-footer">
-      <button class="btn main" id="btn-start" form="start-form" type="submit">⚾ 入隊報到 ▸ 25 歲</button>
-      <button class="btn" id="btn-continue" type="button" hidden>繼續上次的人生</button>
-      <div class="start-meta">
-        原作 <a href="https://github.com/LeoGGcat/yakyulife" target="_blank" rel="noopener">YaKy⚾Life</a>
-        · <a href="https://github.com/LeoGGcat" target="_blank" rel="noopener">最先生</a>
-        · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener">CC BY-NC 4.0</a>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ========== 遊戲畫面 ========== -->
-  <div id="app" hidden>
-    <aside id="tl-side">
-      <div id="tl-in">
-        <div class="tl-brand"><b>美樂鷹棒球人生</b><span class="sub">PangKiuLife</span></div>
-        <div id="tl-list"></div>
-        <div class="tl-seed">SEED <b id="tl-seed"></b></div>
-      </div>
-    </aside>
-
-    <div id="mid">
-      <header id="board">
-        <div id="bd-top">
-          <div id="bd-num"><b id="bd-jersey">0</b></div>
-          <div id="bd-id">
-            <div id="bd-name"></div>
-            <div id="bd-role"></div>
-          </div>
-          <div id="bd-team"></div>
-          <button id="btn-menu" title="選單" aria-label="選單">☰</button>
-        </div>
-        <div id="bd-grid">
-          <div class="bd-cell"><b id="bd-age">25</b><span>年齡</span></div>
-          <div class="bd-cell"><b id="bd-year">2026</b><span>年份</span></div>
-          <div class="bd-cell"><b id="bd-war">0.0</b><span>生涯 WAR</span></div>
-          <div class="bd-cell"><b id="bd-budget">0</b><span>預算</span></div>
-          <button id="bd-more" aria-expanded="false" aria-controls="bd-detail" title="詳情"><span class="chev">▾</span></button>
-        </div>
-        <div id="bd-detail" data-tab="ab"></div>
-        <div id="tl-strip"></div>
-      </header>
-      <main id="log" aria-live="polite"></main>
-    </div>
-
-    <aside id="act-side">
-      <div id="act-in">
-        <div id="side-status"></div>
-        <footer id="act"></footer>
-      </div>
-    </aside>
-
-    <footer id="game-footer">
-      <b>美樂鷹棒球人生</b><span class="sub">原作 <a href="https://github.com/LeoGGcat/yakyulife" target="_blank" rel="noopener">YaKy⚾Life</a> (最先生) · CC BY-NC 4.0</span>
-    </footer>
-  </div>
-
-  <dialog id="menu">
-    <h3>選單</h3>
-    <p id="menu-seed" class="muted"></p>
-    <button class="btn" id="m-standings">📊 聯盟戰績表</button>
-    <button class="btn" id="m-career">📜 生涯年表</button>
-    <button class="btn" id="m-gear">🧤 裝備收藏</button>
-    <button class="btn warn" id="m-retire">👋 宣布引退</button>
-    <button class="btn warn" id="m-new">🔄 放棄這段人生, 重新開始</button>
-    <button class="btn main" id="m-close">關閉</button>
-  </dialog>
-
-  <dialog id="info-dialog">
-    <div id="info-body"></div>
-    <button class="btn main" id="info-close">關閉</button>
-  </dialog>
+  <!-- 一般 script (不是 ES modules), 所以直接雙擊 index.html 也能開. 順序: 引擎 → 題庫 → 畫面 -->
+  <script src="src/field.js"></script>
+  <script src="src/anim.js"></script>
+  <script src="src/store.js"></script>
+  <script src="data/plays.js"></script>
+  <script src="data/basic/SS.js"></script>
+  <script src="data/basic/2B.js"></script>
+  <script src="data/basic/CF.js"></script>
+  <script src="data/basic/C.js"></script>
+  <script src="data/advanced.js"></script>
+  <script src="src/app.js"></script>
 </body>
-
 </html>

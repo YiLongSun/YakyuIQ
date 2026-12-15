@@ -1,13 +1,14 @@
 # 自動部署到 GitHub Pages
-# 每次 push 到 main: 先跑測試, 測試通過才部署.
-# ⚠ 第一次使用前: repo 的 Settings → Pages → Source 要選 "GitHub Actions".
+# 每次 push 到 main: 先跑題庫檢查, 通過才部署.
+# 第一次使用前: repo 的 Settings → Pages → Source 要選 "GitHub Actions".
 
 name: Deploy Pages
 
 on:
   push:
     branches: [main]
-  workflow_dispatch: # 可以在 Actions 頁面手動觸發
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ concurrency:
 
 jobs:
   test:
-    name: 測試
+    name: 題庫檢查
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +33,7 @@ jobs:
 
   deploy:
     name: 部署
+    if: github.event_name != 'pull_request'
     needs: test
     runs-on: ubuntu-latest
     environment:
@@ -42,14 +44,13 @@ jobs:
       - name: 只打包網站需要的檔案
         run: |
           mkdir _site
-          cp -r index.html css src assets _site/
-          ls -R _site | head -40
+          cp -r index.html manifest.webmanifest css src data assets _site/
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       # 2026-11 起 GitHub 的 artifact 列表偶爾有延遲, 剛上傳就部署會找不到檔案.
-      # (這個解法參考自原作 yakyulife 的 workflow) 先等 API 查得到再部署, 最多 3 分鐘.
+      # 先等 API 查得到再部署, 最多 3 分鐘. (沿用舊 workflow 的解法)
       - name: 等 artifact 準備好
         env:
           GH_TOKEN: ${{ github.token }}
